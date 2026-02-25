@@ -1,7 +1,7 @@
 #include "database.h"
 #include <iostream>
 
-Database::Database(const std::string& filename) : filename(filename), db(nullptr) {
+Database::Database(const std::string& filename) : db(nullptr), filename(filename) {
     // 打开数据库文件
     int rc = sqlite3_open(filename.c_str(), &db);
     if (rc != SQLITE_OK) {
@@ -46,4 +46,21 @@ bool Database::execute(const std::string& sql) {
 
 sqlite3* Database::getConnection() const {
     return db;
+}
+
+
+
+bool Database::query(const std::string& sql, int (*callback)(void*, int, char**, char**), void* data) {
+    if (!db) {
+        std::cerr << "Database not open." << std::endl;
+        return false;
+    }
+    char* errMsg = nullptr;
+    int rc = sqlite3_exec(db, sql.c_str(), callback, data, &errMsg);
+    if (rc != SQLITE_OK) {
+        std::cerr << "SQL error: " << errMsg << std::endl;
+        sqlite3_free(errMsg);
+        return false;
+    }
+    return true;
 }

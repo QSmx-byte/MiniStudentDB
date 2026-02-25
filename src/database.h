@@ -10,6 +10,7 @@ private:
     std::string filename; // 数据库文件路径
 
 public:
+    bool query(const std::string& sql, int(*callback)(void*, int, char**, char**),void* data);
     // 构造函数：打开数据库文件，并初始化 student 表
     Database(const std::string& filename);
 
