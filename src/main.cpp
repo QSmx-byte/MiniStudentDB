@@ -7,7 +7,7 @@ using namespace std;
 // 全局数据库对象（也可以在 main 中定义并传递给函数，这里简化）
 Database db("data/student.db");
 
-// 回调函数：用于打印 SELECT 结果
+// 回调函数：用于打印 SELECT 查询的每一行结果
 int printStudentCallback(void* data, int argc, char** argv, char** colName) {
     for (int i = 0; i < argc; i++) {
         cout << colName[i] << ": " << (argv[i] ? argv[i] : "NULL") << "\t";
@@ -27,7 +27,7 @@ void showMenu() {
     cout << "Choose: ";
 }
 
-// 添加学生
+// 添加学生:从用户输入读取信息，构造insert语句并执行
 void addStudent() {
     string name;
     int age;

@@ -1,6 +1,6 @@
 #include "database.h"
 #include <iostream>
-
+//构造函数：打开数据库连接，如果成功则自动创建student表（若不存在）
 Database::Database(const std::string& filename) : db(nullptr), filename(filename) {
     // 打开数据库文件
     int rc = sqlite3_open(filename.c_str(), &db);
@@ -27,7 +27,7 @@ Database::~Database() {
         std::cout << "Closed database." << std::endl;
     }
 }
-
+//执行SQL语句，返回true表示成功
 bool Database::execute(const std::string& sql) {
     if (!db) {
         std::cerr << "Database not open." << std::endl;
@@ -49,7 +49,7 @@ sqlite3* Database::getConnection() const {
 }
 
 
-
+//执行查询语句，使用回调函数处理结果集
 bool Database::query(const std::string& sql, int (*callback)(void*, int, char**, char**), void* data) {
     if (!db) {
         std::cerr << "Database not open." << std::endl;
